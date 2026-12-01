@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Temp Mail Console</title>
-    <script src="/assets/preinit.js?v=0.5.3"></script>
-    <link rel="stylesheet" href="/assets/app.css?v=0.5.3" />
-    <link rel="stylesheet" href="/assets/theme.css?v=0.5.3" />
-    <script src="/assets/vue.global.prod.js?v=0.5.3" defer></script>
+    <script src="/assets/preinit.js?v=0.5.4"></script>
+    <link rel="stylesheet" href="/assets/app.css?v=0.5.4" />
+    <link rel="stylesheet" href="/assets/theme.css?v=0.5.4" />
+    <script src="/assets/vue.global.prod.js?v=0.5.4" defer></script>
   </head>
   <body class="antialiased selection:bg-indigo-500/30">
     <div id="app" v-cloak data-page-size="20" data-rules-page-size="12" class="min-h-screen">
@@ -587,6 +587,27 @@ GET /healthz  {{ t('api.healthComment') }}</pre>
                 </table>
               </div>
             </div>
+            <div class="space-y-2">
+              <div class="text-[11px] font-medium tmc-text-faint uppercase tracking-widest">{{ t('api.responseTitle') }}</div>
+              <div class="rounded-xl tmc-subcard overflow-x-auto">
+                <table class="w-full text-left border-collapse text-[12px]">
+                  <thead>
+                    <tr class="tmc-border-b tmc-text-faint text-[11px]">
+                      <th class="py-2.5 px-3 font-medium whitespace-nowrap">{{ t('api.colField') }}</th>
+                      <th class="py-2.5 px-3 font-medium whitespace-nowrap">{{ t('api.colType') }}</th>
+                      <th class="py-2.5 px-3 font-medium">{{ t('api.colDesc') }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="item in apiResponseFields" :key="item.field" class="tmc-border-b last:border-b-0">
+                      <td class="py-2.5 px-3 font-mono tmc-text-regex whitespace-nowrap">{{ item.field }}</td>
+                      <td class="py-2.5 px-3 font-mono text-[11px] tmc-text-muted whitespace-nowrap">{{ item.type }}</td>
+                      <td class="py-2.5 px-3 tmc-text-secondary leading-relaxed">{{ item.desc }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -846,7 +867,7 @@ GET /healthz  {{ t('api.healthComment') }}</pre>
       </div>
     </div>
 
-    <script src="/assets/i18n.js?v=0.5.3" defer></script>
-    <script src="/assets/console.js?v=0.5.3" defer></script>
+    <script src="/assets/i18n.js?v=0.5.4" defer></script>
+    <script src="/assets/console.js?v=0.5.4" defer></script>
   </body>
 </html>

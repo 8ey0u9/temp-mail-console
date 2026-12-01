@@ -139,6 +139,23 @@
           { name: "only_matched", type: "boolean", required: false, scope: "/latest, /emails", desc: this.t("api.paramOnlyMatched") },
           { name: "limit", type: "number", required: false, scope: "/emails", desc: this.t("api.paramLimit") }
         ];
+      },
+      apiResponseFields() {
+        return [
+          { field: "code", type: "number", desc: this.t("api.respCode") },
+          { field: "data", type: "object", desc: this.t("api.respData") },
+          { field: "data.items", type: "Array<object>", desc: this.t("api.respItems") },
+          { field: "message_id", type: "string", desc: this.t("api.respMessageId") },
+          { field: "from_address", type: "string", desc: this.t("api.respFromAddress") },
+          { field: "to_address", type: "string", desc: this.t("api.respToAddress") },
+          { field: "subject", type: "string", desc: this.t("api.respSubject") },
+          { field: "received_at", type: "number (ms)", desc: this.t("api.respReceivedAt") },
+          { field: "results", type: "Array<object>", desc: this.t("api.respResults") },
+          { field: "results[].rule_id", type: "number", desc: this.t("api.respRuleId") },
+          { field: "results[].value", type: "string", desc: this.t("api.respRuleValue") },
+          { field: "results[].remark", type: "string | null", desc: this.t("api.respRuleRemark") },
+          { field: "message", type: "string", desc: this.t("api.respErrorMessage") }
+        ];
       }
     },
     mounted() {

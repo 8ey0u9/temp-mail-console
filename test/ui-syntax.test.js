@@ -88,6 +88,7 @@ test("static HTML pages bundle local assets without third-party runtime CDNs", (
   assert.match(consoleHtml, /\/assets\/console\.js/);
   assert.match(consoleHtml, /activeTab === 'settings'/);
   assert.match(consoleHtml, /param in apiParams/);
+  assert.match(consoleHtml, /item in apiResponseFields/);
   assert.match(consoleHtml, /data-page-size="20"/);
   assert.match(consoleHtml, /data-rules-page-size="12"/);
   assert.doesNotMatch(consoleHtml, /grid-cols-\[[^\]]*,[^\]]*\]/);
