@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Temp Mail Console</title>
-    <script src="/assets/preinit.js?v=0.5.2"></script>
-    <link rel="stylesheet" href="/assets/app.css?v=0.5.2" />
-    <link rel="stylesheet" href="/assets/theme.css?v=0.5.2" />
-    <script src="/assets/vue.global.prod.js?v=0.5.2" defer></script>
+    <script src="/assets/preinit.js?v=0.5.3"></script>
+    <link rel="stylesheet" href="/assets/app.css?v=0.5.3" />
+    <link rel="stylesheet" href="/assets/theme.css?v=0.5.3" />
+    <script src="/assets/vue.global.prod.js?v=0.5.3" defer></script>
   </head>
   <body class="antialiased selection:bg-indigo-500/30">
     <div id="app" v-cloak data-page-size="20" data-rules-page-size="12" class="min-h-screen">
@@ -558,6 +558,35 @@ Response: {
               <pre class="rounded-xl tmc-code p-4 font-mono text-[12px] overflow-auto">GET /api/emails?address=&lt;email_address&gt;&amp;from=&lt;sender&gt;&amp;limit=20&amp;since=&lt;timestamp_ms&gt;&amp;only_matched=true
 GET /healthz  {{ t('api.healthComment') }}</pre>
             </div>
+            <div class="space-y-2">
+              <div class="text-[11px] font-medium tmc-text-faint uppercase tracking-widest">{{ t('api.paramsTitle') }}</div>
+              <div class="rounded-xl tmc-subcard overflow-x-auto">
+                <table class="w-full text-left border-collapse text-[12px]">
+                  <thead>
+                    <tr class="tmc-border-b tmc-text-faint text-[11px]">
+                      <th class="py-2.5 px-3 font-medium whitespace-nowrap">{{ t('api.colName') }}</th>
+                      <th class="py-2.5 px-3 font-medium whitespace-nowrap">{{ t('api.colType') }}</th>
+                      <th class="py-2.5 px-3 font-medium whitespace-nowrap">{{ t('api.colRequired') }}</th>
+                      <th class="py-2.5 px-3 font-medium whitespace-nowrap">{{ t('api.colScope') }}</th>
+                      <th class="py-2.5 px-3 font-medium">{{ t('api.colDesc') }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="param in apiParams" :key="param.name" class="tmc-border-b last:border-b-0">
+                      <td class="py-2.5 px-3 font-mono tmc-text-regex whitespace-nowrap">{{ param.name }}</td>
+                      <td class="py-2.5 px-3 font-mono text-[11px] tmc-text-muted whitespace-nowrap">{{ param.type }}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
+                        <span class="px-1.5 py-0.5 rounded text-[10px]" :class="param.required ? 'tmc-badge-warn' : 'tmc-badge-neutral'">
+                          {{ param.required ? t('api.requiredYes') : t('api.requiredNo') }}
+                        </span>
+                      </td>
+                      <td class="py-2.5 px-3 font-mono text-[11px] tmc-text-muted whitespace-nowrap">{{ param.scope }}</td>
+                      <td class="py-2.5 px-3 tmc-text-secondary leading-relaxed">{{ param.desc }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -817,7 +846,7 @@ GET /healthz  {{ t('api.healthComment') }}</pre>
       </div>
     </div>
 
-    <script src="/assets/i18n.js?v=0.5.2" defer></script>
-    <script src="/assets/console.js?v=0.5.2" defer></script>
+    <script src="/assets/i18n.js?v=0.5.3" defer></script>
+    <script src="/assets/console.js?v=0.5.3" defer></script>
   </body>
 </html>

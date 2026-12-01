@@ -130,6 +130,15 @@
           { key: "text", label: this.t("rawModal.viewText") },
           { key: "raw_eml", label: this.t("rawModal.viewRawEml") }
         ];
+      },
+      apiParams() {
+        return [
+          { name: "address", type: "string", required: true, scope: "/latest, /emails", desc: this.t("api.paramAddress") },
+          { name: "from", type: "string", required: false, scope: "/latest, /emails", desc: this.t("api.paramFrom") },
+          { name: "since", type: "number (ms)", required: false, scope: "/latest, /emails", desc: this.t("api.paramSince") },
+          { name: "only_matched", type: "boolean", required: false, scope: "/latest, /emails", desc: this.t("api.paramOnlyMatched") },
+          { name: "limit", type: "number", required: false, scope: "/emails", desc: this.t("api.paramLimit") }
+        ];
       }
     },
     mounted() {

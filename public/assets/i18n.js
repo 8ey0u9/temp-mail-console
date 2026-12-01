@@ -207,7 +207,20 @@
         authEnvHint: "当前使用环境变量提供的 API_TOKEN（可在“系统设置”中接管并轮换）。",
         latestTitle: "查询最新命中结果",
         listTitle: "查询邮件列表与健康检查",
-        healthComment: "(无需鉴权，返回 D1 连通性状态)"
+        healthComment: "(无需鉴权，返回 D1 连通性状态)",
+        paramsTitle: "请求参数说明",
+        colName: "参数名",
+        colType: "类型",
+        colRequired: "必填",
+        colScope: "适用接口",
+        colDesc: "说明",
+        requiredYes: "必填",
+        requiredNo: "可选",
+        paramAddress: "目标收件人邮箱，自动忽略大小写，支持匹配多收件人及密送收件人。",
+        paramFrom: "发件人邮箱关键字筛选（不区分大小写，子串模糊匹配）。",
+        paramSince: "非负毫秒时间戳游标，仅返回 received_at > since 的新邮件。",
+        paramOnlyMatched: "设为 true 或 1 时仅返回至少命中一条规则的邮件，默认 false。",
+        paramLimit: "返回条数上限，默认 20，有效范围 1 ~ 50（超出按 50 截断）。"
       },
       settings: {
         title: "系统设置",
@@ -488,7 +501,20 @@
         authEnvHint: "Currently using an environment API_TOKEN (you can take over management in Settings).",
         latestTitle: "Fetch Latest Result",
         listTitle: "Fetch Email List & Health Check",
-        healthComment: "(No auth required; returns D1 health status)"
+        healthComment: "(No auth required; returns D1 health status)",
+        paramsTitle: "Query Parameters",
+        colName: "Parameter",
+        colType: "Type",
+        colRequired: "Required",
+        colScope: "Endpoints",
+        colDesc: "Description",
+        requiredYes: "Required",
+        requiredNo: "Optional",
+        paramAddress: "Target recipient email address (case-insensitive; supports To, Cc, and BCC).",
+        paramFrom: "Filter by sender address substring (case-insensitive).",
+        paramSince: "Non-negative timestamp cursor in ms; returns only emails with received_at > since.",
+        paramOnlyMatched: "Set to true or 1 to return only emails matching at least one rule (default: false).",
+        paramLimit: "Maximum number of returned items (default: 20, clamped to 1 ~ 50)."
       },
       settings: {
         title: "Settings",
